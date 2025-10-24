@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olimpiadas de Ciencias Naturales</title>
+  <meta name="description" content="Página oficial de las Olimpiadas de Ciencias Naturales del Colegio, en alianza con la Universidad Antonio Nariño (UAN). Información, temas, convocados, simulacros y proceso de inscripción.">
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', sans-serif; background: #fff; color: #333; }
+
+    /* Barra superior */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(0, 128, 0, 0.9); color: white;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 40px; z-index: 1000;
+    }
+    header h1 { font-size: 1.8rem; letter-spacing: 1px; }
+    header img { height: 50px; }
+
+    /* Video de fondo */
+    #bg-video {
+      position: fixed; top: 0; left: 0;
+      min-width: 100%; min-height: 100%;
+      object-fit: cover; z-index: -2;
+    }
+
+    /* Overlay oscuro sobre el video */
+    .overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5); z-index: -1;
+    }
+
+    /* Hero principal */
+    .hero {
+      height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      color: white; padding: 0 10%;
+    }
+    .hero h2 { font-size: 3rem; font-weight: bold; margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); }
+    .hero p { font-size: 1.3rem; margin-bottom: 30px; text-shadow: 1px 1px 5px rgba(0,0,0,0.8); }
+
+    /* Botón Inscribirse */
+    .btn-inscribete {
+      background: #00aa44;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-inscribete:hover {
+      background: #007a33;
+      transform: scale(1.05);
+    }
+
+    /* Sección general */
+    section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sección presentación */
+    .about {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 80px 10%; gap: 50px; background: white;
+    }
+    .about img {
+      width: 45%; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .about-text { width: 55%; }
+    .about-text h3 { font-size: 2rem; margin-bottom: 15px; color: #006622; }
+    .about-text p { font-size: 1.2rem; line-height: 1.6; color: #444; }
+
+    /* Intro convocatoria */
+    .intro {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 80px 10%; gap: 50px; background: #f7f7f7;
+    }
+    .intro img {
+      width: 40%; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .intro-text { width: 60%; }
+    .intro-text h3 { font-size: 2rem; margin-bottom: 15px; color: #006622; }
+    .intro-text p { font-size: 1.2rem; line-height: 1.6; color: #444; }
+
+    /* Temas */
+    .temas {
+      padding: 80px 10%; background: #fff; text-align: center;
+    }
+    .temas h3 { font-size: 2rem; margin-bottom: 30px; color: #006622; }
+    .temas ul {
+      list-style: none; max-width: 700px; margin: 0 auto 60px auto;
+      font-size: 1.2rem; line-height: 2; text-align: left;
+    }
+
+    /* Cómo funciona */
+    .funciona {
+      max-width: 900px;
+      margin: 0 auto 60px auto;
+      text-align: left;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+    }
+    .funciona h4 {
+      font-size: 1.6rem;
+      color: #006622;
+      margin-bottom: 10px;
+    }
+
+    /* Indicaciones importantes */
+    .indicaciones {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #e6f9e6;
+      border-left: 6px solid #00aa44;
+      padding: 25px 30px;
+      border-radius: 10px;
+      text-align: left;
+      color: #333;
+      line-height: 1.8;
+    }
+    .indicaciones h4 {
+      font-size: 1.6rem;
+      color: #007a33;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    /* Logos universidades */
+    .logos {
+      display: flex; justify-content: center; align-items: center;
+      gap: 60px; padding: 80px 10%; background: #f7f7f7;
+    }
+    .logo-card {
+      width: 350px; height: 350px; background: white; border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15); display: flex;
+      justify-content: center; align-items: center; padding: 20px;
+      transition: transform 0.3s;
+    }
+    .logo-card:hover { transform: scale(1.05); }
+    .logo-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Convocados */
+    .convocados {
+      padding: 80px 10%;
+      background: #fff;
+      text-align: center;
+    }
+    .convocados h3 {
+      font-size: 2.5rem;
+      color: #006622;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+      animation: brillar 2s infinite alternate;
+    }
+    .convocados-img {
+      max-width: 80%;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .convocados-img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Simulacros */
+    .simulacros {
+      padding: 80px 10%; background: #f7f7f7; text-align: center;
+    }
+    .simulacros h3 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #00aa44;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+      animation: brillar 2s infinite alternate;
+    }
+
+    @keyframes brillar {
+      from { text-shadow: 0 0 10px #00ff66; }
+      to { text-shadow: 0 0 20px #00cc44; }
+    }
+
+    .simulacros p { margin-bottom: 25px; font-size: 1.1rem; }
+    .links {
+      display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
+    }
+    .links a {
+      background: #00aa44; color: white; padding: 12px 25px;
+      border-radius: 25px; text-decoration: none; font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .links a:hover { background: #007a33; transform: scale(1.05); }
+
+    /* Actualizaciones */
+    .actualizaciones {
+      text-align: center;
+      padding: 60px 10%;
+      background: #fff;
+    }
+    .actualizaciones h4 {
+      font-size: 2rem;
+      color: #006622;
+      margin-bottom: 25px;
+    }
+    .actualizaciones a {
+      background: #00aa44;
+      color: white;
+      padding: 14px 35px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .actualizaciones a:hover {
+      background: #007a33;
+      transform: scale(1.05);
+    }
+
+    /* Botón volver arriba */
+    #topBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #00aa44;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    #topBtn:hover { transform: scale(1.2); background: #007a33; }
+
+/* Contáctanos */
+.contacto {
+  background: #f7f7f7;
+  text-align: center;
+  padding: 70px 10%;
+}
+.contacto h3 {
+  color: #006622;
+  font-size: 2.3rem;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+}
+.contacto p {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+.contacto b {
+  color: #007a33;
+}
+
+    /* Footer */
+    footer {
+      background: #008000; color: white; text-align: center;
+      padding: 20px; font-size: 0.9rem; margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Video y overlay -->
+  <video autoplay muted loop id="bg-video">
+    <source src="bosque.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <!-- Barra superior -->
+  <header>
+    <h1>Olimpiadas de Ciencias Naturales</h1>
+    <img src="escudo.jpg" alt="Logo Colegio">
+  </header>
+
+  <main>
+    <!-- Hero principal -->
+    <section class="hero">
+      <h2>Explora la Ciencia, Vive la Experiencia</h2>
+      <p>Una competencia para estudiantes apasionados por las ciencias naturales</p>
+      <a href="http://oc.uan.edu.co/component/k2/itemlist/category/13-inscripciones" target="_blank" class="btn-inscribete">
+        Inscríbete ahora
+      </a>
+    </section>
+
+    <!-- Presentación -->
+    <section class="about">
+      <div class="about-text">
+        <h3>¿Qué son las Olimpiadas?</h3>
+        <p>Las Olimpiadas de Ciencias Naturales son un espacio para fomentar el pensamiento crítico,
+        la curiosidad científica y la pasión por descubrir. Aquí estudiantes de diferentes instituciones
+        compiten, aprenden y fortalecen sus conocimientos en biología, química, física y más.</p>
+      </div>
+      <img src="download.jpg" alt="Ciencia Naturaleza">
+    </section>
+
+    <!-- Convocatoria -->
+    <section class="intro">
+      <img src="intro.jpg" alt="Convocatoria UAN">
+      <div class="intro-text">
+        <h3>Convocatoria UAN</h3>
+        <p>Cada año, la Universidad Antonio Nariño abre sus puertas a estudiantes de los grados 9, 10 y 11,
+        jóvenes valientes que aceptan el reto de medir sus conocimientos en ciencias naturales.
+        Una experiencia enriquecedora que fomenta la curiosidad y la preparación académica para el futuro.</p>
+      </div>
+    </section>
+
+    <!-- Temas -->
+    <section class="temas">
+      <h3>Temas a Evaluar</h3>
+      <ul>
+      <li>🌿 Ciclo del nitrógeno y asociaciones simbióticas (micorrizas, cianobacterias)</li>
+      <li>🧬 Genética mendeliana y leyes de la herencia</li>
+      <li>🦣 Evolución biológica y características de los mamíferos</li>
+      <li>⚡ Sistema nervioso y actos reflejos</li>
+      <li>🌱 Estructura y función celular vegetal (pared celular, celulosa)</li>
+      <li>🐝 Relaciones ecológicas y coevolución (abejas y orquídeas)</li>
+      <li>🌍 Filogenia y clasificación biológica</li>
+      <li>🧠 Organización celular y especialización en animales multicelulares</li>
+      <li>💧 Absorción de agua en plantas y mecanismos adaptativos</li>
+      <li>🧫 Transcripción genética y síntesis de proteínas</li>
+      <li>☀️ Fotosíntesis C3 y C4</li>
+      <li>🍄 Relaciones ecológicas: amensalismo, mutualismo, parasitismo</li>
+      <li>🍞 Biomoléculas estructurales y energéticas (glucógeno, celulosa, almidón)</li>
+      <li>🔗 Cadenas tróficas y flujo de energía</li>
+      <li>🐁 Selección natural, adaptación y especiación</li>
+      <li>🌡️ Cambio climático y ciclo del carbono</li>
+      <li>🌸 Evolución de las plantas: gimnospermas y angiospermas</li>
+
+      </ul>
+
+      <div class="funciona">
+        <h4>¿Cómo funciona?</h4>
+        <p>Las Olimpiadas de Biología son evaluaciones académicas organizadas por entidades externas, en este caso por la Universidad Antonio Nariño (UAN), con el propósito de medir los conocimientos previos y la capacidad investigativa de los estudiantes en el área de biología. Estas pruebas buscan fomentar el interés por las ciencias naturales, promover el estudio de la biología y descubrir jóvenes con talento y vocación científica. Generalmente, los alumnos son llevados a la cancha para la aplicación de la prueba, aunque en casos especiales pueden realizarse dentro de las aulas de clase. La evaluación tiene una duración de dos horas, tiempo durante el cual los participantes deben responder 20 preguntas de selección múltiple sobre distintos temas biológicos.</p>
+      </div>
+
+      <div class="indicaciones">
+        <h4>⚠️ Indicaciones importantes</h4>
+        <p>Durante la prueba, se deben seguir ciertas indicaciones importantes: cada pregunta tiene cinco opciones (A, B, C, D y E), de las cuales solo una es correcta. El puntaje se calcula con la fórmula <b>20 + 4C − I</b>, donde C representa las respuestas correctas e I las incorrectas, por lo que se recomienda no adivinar. Está permitido el uso de calculadoras, hojas en blanco y elementos de escritura, pero no se pueden usar apuntes, libros ni recibir ayuda externa. Además, se debe llenar cuidadosamente la hoja de respuestas con <b>lápiz negro No. 2</b>, ya que cualquier error podría afectar la lectura y el registro de los resultados por parte del comité organizador.</p>
+      </div>
+    </section>
+
+    <!-- Logos -->
+    <section class="logos">
+      <div class="logo-card">
+        <a href="http://oc.uan.edu.co/olimpiada-colombiana-de-biologia" target="_blank">
+          <img src="uis.png" alt="Universidad Industrial de Santander">
+        </a>
+      </div>
+    </section>
+
+    <!-- Convocados -->
+    <section class="convocados">
+      <h3>📢 Convocados</h3>
+      <img src="convocados.jpg" alt="Lista de Convocados" class="convocados-img">
+    </section>
+
+  <!-- Actualizaciones -->
+    <section class="actualizaciones">
+      <h4>🆕 Actualizaciones</h4>
+      <a href="estadisticas.pdf" target="_blank">📊 Ver Estadísticas</a>
+    </section>
+  </main>
+
+    <!-- Simulacros -->
+    <section class="simulacros">
+      <h3>✨ Simulacros en Línea ✨</h3>
+      <p>Practica con estas pruebas de entrenamiento:</p>
+      <div class="links">
+        <a href="https://forms.office.com/r/CxYdiMSwqd" target="_blank">Simulacro 1</a>
+        <a href="https://forms.office.com/r/h192qC1KBH" target="_blank">Simulacro 2</a>
+        <a href="https://forms.office.com/r/zHrhAqZjWs" target="_blank">Simulacro 3</a>
+        <a href="https://forms.office.com/r/xMwZWpiMhr" target="_blank">Simulacro 4</a>
+        <a href="cuadernillo.pdf" target="_blank">📘 Cuadernillo</a>
+      </div>
+    </section>  
+
+<!-- Contáctanos -->
+<section class="contacto">
+  <h3>📞 Contáctanos</h3>
+  <p>Si tienes dudas o deseas más información sobre las Olimpiadas, comunícate con nosotros:</p>
+  <p><b>Teléfono:</b> (+57) 320 456 7890</p>
+  <p><b>Correo:</b> olimpiadascolegio@gmail.com</p>
+  <p><b>Instagram:</b> @olimpiadascolegio</p>
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Samuel Leiva Godoy - Todos los derechos reservados
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <button id="topBtn">⬆️</button>
+
+
+  <script>
+    // Mostrar botón al hacer scroll
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+    });
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Animación de aparición al hacer scroll
+    const sections = document.querySelectorAll("section");
+    const showOnScroll = () => {
+      const trigger = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < trigger) sec.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", showOnScroll);
+    window.addEventListener("load", showOnScroll);
+  </script>
+</body>
+</html>
+
